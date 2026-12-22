@@ -498,3 +498,15 @@ button:disabled, button:hover:disabled {
   background-color: var(--gray);
   cursor: not-allowed;
 }
+
+#cert-warning {
+  margin: auto 10px;
+  padding: 10px;
+  border-radius: 20px;
+  border: none;
+}
+
+#cert-warning::backdrop {
+  background: rgb(0 0 0 / .6);
+  backdrop-filter: var(--blur10px);
+}

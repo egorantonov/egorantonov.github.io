@@ -16,9 +16,27 @@ const CONSTANTS = {
 }
 
 function initialize() {
+  certs()
   renderPatients()
   removeTimers()
   pwa()
+}
+
+function certs() {
+  window.addEventListener('focus', load); // повтор при возврате на вкладку
+  load()
+}
+
+async function load() {
+  const box = document.getElementById('cert-warning')
+  try {
+    const res = await fetch(`${host}${api_v2}/shared/districts`)
+    //document.getElementById('cert-warning').hidden = true
+    box.close()
+  } catch (e) {
+    //document.getElementById('cert-warning').hidden = false
+    if (!box.open) box.showModal()
+  }
 }
 
 function pwa() {
