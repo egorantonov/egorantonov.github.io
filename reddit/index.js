@@ -11,11 +11,15 @@ subreddit.addEventListener('input', (e) => {
     createLink(e.target.value)
 })
 
+function scrollToTop() {
+    window.scrollTo({top: 0, left: 0, behavior: 'smooth'})
+}
+
 function createLink(sub) {
     const link = document.getElementById('subreddit-download')
     if (!sub?.length) {
         link.href = '#'
-        link.innerText = 'Скачать subreddit'
+        link.innerText = 'Скачать'
         return
     }
     link.href = `https://www.reddit.com/r/${sub}.json?limit=100`
@@ -30,8 +34,8 @@ picker.onchange = e => {
     const r = new FileReader();
     r.onload = () => {
         const json = JSON.parse(r.result);
-        render(json);
-        window.scrollTo({top: 0, left: 0, behavior: 'smooth'})
+        scrollToTop()
+        render(json)
     };
     r.readAsText(file);
 };
@@ -188,6 +192,33 @@ function getMedia(data) {
     return {gallery: has ? gallery : false, type}
 }
 
+function getPostHtml(data, index) {
+    return `
+<div class="flex space-between">
+    <a target="_blank" href="https://www.reddit.com/r/${data.subreddit}.json?limit=100">
+        r/${data.subreddit}
+    </a>
+    <span>${getDate(data)}${getUpvotes(data)}${getComments(data)}</span>
+</div>
+<h3>${data.title || data.link_title || ""}</h3>
+${getSelfText(data)}
+<div class="flex space-between">
+    <a target="_blank" href="https://www.reddit.com/u/${data.author}.json?limit=100">
+        <span>u/${data.author}</span>
+    </a>
+    ${createCount(data.gallery_data?.items?.length)}
+    <a target="_blank" class="post-link" href="https://reddit.com${data.permalink}" >
+        ${data.name}#${index}
+    </a>
+</div>
+`
+}
+
+const KIND = {
+    post: 't3',
+    comment: 't1'
+}
+
 function render(json) {
     const feed = document.getElementById("feed");
     feed.innerHTML = "";
@@ -196,26 +227,8 @@ function render(json) {
     posts.forEach(p => {
         const d = p.data;
         const div = document.createElement("div");
-        div.className = "post";
-        div.innerHTML += `
-<div class="flex space-between">
-    <a target="_blank" href="https://www.reddit.com/r/${d.subreddit}.json?limit=100">
-        r/${d.subreddit}
-    </a>
-    <span>${getDate(d)}${getUpvotes(d)}${getComments(d)}</span>
-</div>
-<h3>${d.title || d.link_title || ""}</h3>
-${getSelfText(d)}
-<div class="flex space-between">
-    <a target="_blank" href="https://www.reddit.com/u/${d.author}.json?limit=100">
-        <span>u/${d.author}</span>
-    </a>
-    ${createCount(d.gallery_data?.items?.length)}
-    <a target="_blank" class="post-link" href="https://reddit.com${d.permalink}" >
-        ${d.name}#${index}
-    </a>
-</div>
-`;
+        div.className = p.kind == KIND.post ? 'post' : 'post comment';
+        div.innerHTML += getPostHtml(d, index);
         div.appendChild(getRatioBar(d))
         const media = getMedia(d)
         if (media?.gallery) {
@@ -229,8 +242,6 @@ ${getSelfText(d)}
     })
 
     const last = posts[posts.length - 1].data;
-
-
 
     const footer = document.createElement("footer");
     footer.innerHTML = `

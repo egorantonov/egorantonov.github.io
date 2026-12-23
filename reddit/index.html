@@ -49,18 +49,17 @@
                 ↻
             </button>
             <input class="liquid-glass" id="subreddit" placeholder="название subreddit">
-            <button class="liquid-glass" id="scroll-top"
-                onclick="window.scrollTo({top: 0, left: 0, behavior: 'smooth'})">
+            <button class="liquid-glass" id="scroll-top" onclick="scrollToTop()">
                 ↑
             </button>
         </div>
         <div class="header-row flex space-between">
-            <a class="liquid-glass" id="subreddit-download" href="#" target="_blank">Скачать subreddit</a>
+            <a class="liquid-glass" id="subreddit-download" href="#" target="_blank">Скачать</a>
             <button class="liquid-glass" id="filter-all" data-type="all">
                 Все
             </button>
             <button class="liquid-glass" id="upload" onclick="picker.click()">
-                ⤿ Загрузить ленту
+                ⤿ Открыть ленту
             </button>
             <input class="liquid-glass" id="picker" type="file" accept=".json,application/json" hidden>
         </div>
