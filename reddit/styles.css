@@ -1,30 +1,68 @@
 :root {
+    --hue: 79;
+    --chroma: 0.13;
+
+    --t5: 0.1;
+    --t10: 0.224;
+    --t20: 0.310;
+    --t30: 0.397;
+    --t40: 0.483;
+    --t80: 0.828;
+    --t90: 0.914;
+
+    --surface: oklch(var(--t5) calc(var(--chroma) * .1) var(--hue));
+
+    --primary: oklch(var(--t80) var(--chroma) var(--hue));
+    --on-primary: oklch(var(--t20) var(--chroma) var(--hue));
+
+    --primary-container: oklch(var(--t10) calc(var(--chroma) * .31) var(--hue));
+    --on-primary-container: oklch(var(--t90) calc(var(--chroma) * .31) var(--hue));
+
+    --secondary: oklch(var(--t80) calc(var(--chroma) * .35) var(--hue));
+    --tertiary: oklch(var(--t80) calc(var(--chroma) * .65) calc(var(--hue) + 60));
+
     --text: #eee;
-    --bg: #111;
+    --bg: var(--surface);
     --text-header: #fff;
     --bg-header: #000;
     --bg-header-transparent: #3339;
-    --text-post: #ccc;
-    --bg-post: #333;
-    --link: #00a1ff;
+
+    --bg-post: var(--primary-container, #333);
+    --text-post: var(--on-primary-container, #ccc);
+
+    --link: oklch(0.83 0.17 84.9); /*var(--primary, #00a1ff);*/
+
     --link-visited: #a70fff;
     --link-after: #0b7;
-    --reddit: #9f2a00;
+    --reddit: #ff4500;
 }
 
 @media (prefers-color-scheme: light) {
     :root {
+        --surface: oklch(0.983 calc(var(--chroma) * .1) var(--hue));
+
+        --primary: oklch(var(--t40) var(--chroma) var(--hue));
+        --on-primary: oklch(1 0 0);
+
+        --primary-container: oklch(var(--t90) calc(var(--chroma) * .4) var(--hue));
+        --on-primary-container: oklch(var(--t10) calc(var(--chroma) * .7) var(--hue));
+
+        --secondary: oklch(var(--t40) calc(var(--chroma) * .35) var(--hue));
+        --tertiary: oklch(var(--t40) calc(var(--chroma) * .65) calc(var(--hue) + 60));
+
+        --bg: var(--surface, #eee);
         --text: #111;
-        --bg: #eee;
         --text-header: #000;
         --bg-header: #fff;
         --bg-header-transparent: #fffb;
-        --text-post: #333;
-        --bg-post: #ddd;
-        --link: #07b;
+
+        --text-post: var(--on-primary-container, #333);
+        --bg-post: var(--primary-container, #ddd);
+
+        --link: var(--primary, #07b);
         --link-visited: #70b;
         --link-after: #0b7;
-        --reddit: #ff4500;
+        --reddit: #9f2a00;
     }
 }
 
@@ -105,11 +143,13 @@ button {
 input,
 button,
 header a {
-    color: var(--text-post);
+    /* background: var(--bg-header);
+    color: var(--text-post); */
     /* background: var(--bg-post); */
+    background: var(--surface);
+    color: var(--text-post);
     border: none;
     border-radius: 10px;
-    background: var(--bg-header);
     box-shadow: var(--text-post) 0px 0px 1px 0px;
 }
 
@@ -161,8 +201,16 @@ header a {
 }
 
 .gallery img {
-    height: 400px;
+    max-height: 400px;
+    max-width: 90%;
     border-radius: 8px;
+    object-fit: contain;
+    background: #77777777 !important;
+}
+
+.gallery>img:only-child {
+    max-height: unset;
+    max-width: 100%;
 }
 
 .comment .gallery img {
@@ -198,6 +246,10 @@ video {
     max-height: 400px;
     max-width: 100%;
     border-radius: 8px;
+}
+
+.gallery>video:only-child {
+    max-height: unset;
 }
 
 .comment video {
