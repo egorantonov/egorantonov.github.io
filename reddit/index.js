@@ -73,7 +73,7 @@ function createVideo(src) {
 
 function createCount(length) {
     if (!length || length < 2) return ''
-    return `<span>${length} media</span>`
+    return `<span class="media_count">${length} 🖼️</span>`
 }
 
 function htmlDecode(input) {
@@ -100,11 +100,11 @@ function getSelfText(data) {
 }
 
 function getUpvotes(data) {
-    return data.ups > 0 ? `🔼${data.ups} ` : ''
+    return data.ups > 0 ? `🔼 ${data.ups} ` : ''
 }
 
 function getComments(data) {
-    return data.num_comments > 0 ? `🗣${data.num_comments} ` : ''
+    return data.num_comments > 0 ? `💬 ${data.num_comments} ` : ''
 }
 
 function getDate(data) {
@@ -195,20 +195,20 @@ function getMedia(data) {
 function getPostHtml(data, index) {
     return `
 <div class="flex space-between">
-    <a target="_blank" href="https://www.reddit.com/r/${data.subreddit}.json?limit=100">
-        r/${data.subreddit}
-    </a>
-    <span>${getDate(data)}${getUpvotes(data)}${getComments(data)}</span>
+    ${data.subreddit!="u_"+data.author ? (`<a target="_blank" href="https://www.reddit.com/r/${data.subreddit}.json?limit=100">
+        ${data.subreddit} #${index}
+    </a>`) : `<span>#${index}</span>`}
+    <span>${getDate(data)}</span>
 </div>
 <h3>${data.title || data.link_title || ""}</h3>
 ${getSelfText(data)}
-<div class="flex space-between">
+<div class="flex space-between baseline">
     <a target="_blank" href="https://www.reddit.com/u/${data.author}.json?limit=100">
-        <span>u/${data.author}</span>
+        <span>u_${data.author}</span>
     </a>
     ${createCount(data.gallery_data?.items?.length)}
     <a target="_blank" class="post-link" href="https://reddit.com${data.permalink}" >
-        ${data.name}#${index}
+        ${getUpvotes(data)}${getComments(data)}>
     </a>
 </div>
 `

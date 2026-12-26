@@ -193,6 +193,15 @@ header a {
     margin: 10px 0;
 }
 
+.media_count {
+    background-color: var(--primary);
+    color: var(--on-primary);
+    border-radius: 100px;
+    font-size: smaller;
+    font-weight: bold;
+    padding: 0 5px;
+}
+
 .gallery {
     display: flex;
     overflow-x: auto;
@@ -273,4 +282,8 @@ span, footer p {
 
 .space-between {
     justify-content: space-between;
+}
+
+.baseline {
+    align-items: baseline;
 }
