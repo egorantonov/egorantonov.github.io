@@ -45,23 +45,27 @@
 
     <header>
         <div class="header-row flex space-between">
-            <button class="liquid-glass" id="reload" onclick="location.reload()">
-                ↻
-            </button>
-            <input class="liquid-glass" id="subreddit" placeholder="название subreddit">
-            <button class="liquid-glass" id="scroll-top" onclick="scrollToTop()">
-                ↑
+            <input class="liquid-glass shifted" id="subreddit" placeholder="название subreddit">
+            <button class="liquid-glass" id="show" onclick="show()">
             </button>
         </div>
-        <div class="header-row flex space-between">
-            <a class="liquid-glass" id="subreddit-download" href="#" target="_blank">Скачать</a>
-            <button class="liquid-glass" id="filter-all" data-type="all">
-                Все
+        <div class="actionbar header-row flex space-between">
+            <a class="action liquid-glass" id="subreddit-download" href="#" target="_blank">
+                
+            </a>
+            <button class="action liquid-glass" id="reload" onclick="location.reload()">
+                
             </button>
-            <button class="liquid-glass" id="upload" onclick="picker.click()">
-                ⤿ Открыть ленту
+            <button class="action liquid-glass" id="filter-all" data-type="all">
+                
             </button>
-            <input class="liquid-glass" id="picker" type="file" accept=".json,application/json" hidden>
+            <button class="action liquid-glass" id="scroll-top" onclick="scrollToTop()">
+                
+            </button>
+            <button class="action liquid-glass" id="upload" onclick="picker.click()">
+                
+            </button>
+            <input class="action liquid-glass" id="picker" type="file" accept=".json,application/json" hidden>
         </div>
     </header>
 

@@ -11,19 +11,40 @@ subreddit.addEventListener('input', (e) => {
     createLink(e.target.value)
 })
 
-function scrollToTop() {
-    window.scrollTo({top: 0, left: 0, behavior: 'smooth'})
+function show() {
+    document.getElementById('subreddit').classList.toggle('shifted')
+    document.getElementById('show').classList.toggle('shown')
 }
+
+var currentScroll = window.scrollY
+function scrollToTop() {
+    
+    if (window.scrollY != 0) {
+        currentScroll = window.scrollY
+        window.scrollTo({top: 0, left: 0/*, behavior: 'smooth'*/}) /* TODO: smmoth && event */
+            document.getElementById('scroll-top').classList.add('scrolled-to-top')
+    }
+    else {
+        window.scrollTo({top: currentScroll, left: 0/*, behavior: 'smooth'*/})
+            document.getElementById('scroll-top').classList.remove('scrolled-to-top')
+    }
+}
+
+document.addEventListener('scroll', (e) => {
+    lastKnownScrollPosition = window.scrollY
+    if (window.scrollY > 0 && lastKnownScrollPosition != currentScroll) {
+        currentScroll
+        document.getElementById('scroll-top').classList.remove('scrolled-to-top')
+    }
+})
 
 function createLink(sub) {
     const link = document.getElementById('subreddit-download')
     if (!sub?.length) {
         link.href = '#'
-        link.innerText = 'Скачать'
         return
     }
     link.href = `https://www.reddit.com/r/${sub}.json?limit=100`
-    link.innerText = `Скачать ${sub}`
 }
 
 const picker = document.getElementById("picker");

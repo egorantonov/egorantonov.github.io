@@ -1,4 +1,12 @@
 :root {
+    --save: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"><path d="M14,24V22h8v2H14Zm4-3l-4-4l1.4-1.4L17,17.2V13.02h2V17.2l1.6-1.6L22,17l-4,4ZM6,20q-0.82,0-1.41-0.59T4,18V4Q4,3.17 4.59,2.59T6,2h7l6,6v3.02H12V20H6ZM12,9h5L12,4V9Z"/></svg>');
+    --reload: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"><path d="M12,20q-3.35,0-5.68-2.32T4,12T6.33,6.32T12,4q1.73,0 3.3,0.71Q16.88,5.43 18,6.75V4h2v7H13V9h4.2q-0.8-1.4-2.19-2.2T12,6Q9.5,6 7.75,7.75T6,12t1.75,4.25T12,18q1.93,0 3.48-1.1T17.65,14h2.1q-0.7,2.65-2.85,4.32T12,20Z"/></svg>');
+    --filter: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"><path d="M10,18V16h4v2H10ZM6,13V11H18v2H6ZM3,8V6H21V8H3Z"/></svg>');
+    --scroll: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"><path d="M11,20V7.82l-5.6,5.6L4,12l8-8l8,8l-1.4,1.42L13,7.82V20H11Z"/></svg>');
+    --open: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"><path d="M4,20q-0.82,0-1.41-0.59T2,18V6Q2,5.18 2.59,4.59T4,4h6l2,2h8q0.83,0 1.41,0.59Q22,7.18 22,8H4V18l2.4-8H23.5l-2.57,8.57q-0.2,0.65-0.74,1.04T19,20H4Z"/></svg>');
+    --show: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px"><path d="M11,13H5V11h6V5h2v6h6v2H13v6H11V13Z"/></svg>');
+
+
     --hue: 79;
     --chroma: 0.13;
 
@@ -11,6 +19,7 @@
     --t90: 0.914;
 
     --surface: oklch(var(--t5) calc(var(--chroma) * .1) var(--hue));
+    --surface-t: oklch(var(--t5) calc(var(--chroma) * .1) var(--hue) / 0.75);
 
     --primary: oklch(var(--t80) var(--chroma) var(--hue));
     --on-primary: oklch(var(--t20) var(--chroma) var(--hue));
@@ -40,6 +49,7 @@
 @media (prefers-color-scheme: light) {
     :root {
         --surface: oklch(0.983 calc(var(--chroma) * .1) var(--hue));
+        --surface-t: oklch(0.983 calc(var(--chroma) * .1) var(--hue) / 0.9);
 
         --primary: oklch(var(--t40) var(--chroma) var(--hue));
         --on-primary: oklch(1 0 0);
@@ -79,15 +89,16 @@ header {
     color: var(--text-header);
     /* background: linear-gradient(var(--bg-header-transparent), transparent); */ /* GLASS */
     /* background: linear-gradient(var(--bg-header), var(--bg-header-transparent)); */
-    background: var(--bg-header);
-    padding: 10px;
+    /* background: var(--bg-header); */
+    padding: 10px 16px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 8px;
+    width: stretch;
     /* box-shadow: 0 2px 5px rgba(0, 0, 0, .15); */
     /* backdrop-filter: blur(5px); */
-    background: linear-gradient(transparent, var(--bg-post));
+    /* background: linear-gradient(transparent, var(--bg-post)); */
 }
 
 .header-row {
@@ -104,8 +115,7 @@ input {
 
 }
 
-button {
-    padding: 12px;
+a, button {
     cursor: pointer;
 }
 
@@ -119,51 +129,134 @@ button {
             max-width: 100vw;
         } */
 
-#subreddit-download {
-    padding: 12px;
-    font-size: 16px;
-    /* background-color: var(--bg-post); */
-    /* border-radius: 10px; */
+.actionbar {
+    background-color: var(--surface-t);
+    border-radius: 100px;
+    padding: 15px;
 }
 
-#subreddit-download::before {
-    color: var(--text-header);
-    content: '↓ ';
-}
-
-
-
-#reload,
-#scroll-top {
-    padding: 12px;
-    font-size: 16px;
-    min-width: 45px;
-}
-
-input,
-button,
-header a {
-    /* background: var(--bg-header);
-    color: var(--text-post); */
-    /* background: var(--bg-post); */
-    background: var(--surface);
-    color: var(--text-post);
+#subreddit {
+    background-color: var(--primary-container); /* var(--surface-t);*/
+    border-radius: 100px;
+    padding: 15px;
+    padding-left: 25px;
     border: none;
-    border-radius: 10px;
-    box-shadow: var(--text-post) 0px 0px 1px 0px;
+    transition: all 0.15s ease-in-out;
 }
 
-#feed {
-    padding: 10px;
-    margin-bottom: 120px;
+.shifted {
+    transform: translateY(180px);
+    opacity: 0;
 }
 
 .hidden {
     display: none;
 }
 
-.active {
-    color: var(--reddit);
+#subreddit:focus-visible {
+    outline-color: var(--primary);
+}
+
+#subreddit::placeholder {
+    color: var(--primary);
+}
+
+#show {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    background-color: var(--on-primary); /* var(--surface-t);*/
+    border-radius: 100px;
+    border: none;
+    padding: 15px;
+    margin-left: auto;
+}
+
+#show::before {
+    content: "";
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    display: block;
+    height: 32px;
+    width: 32px;
+    background-color: var(--primary);
+    -webkit-mask-image: var(--show);
+    mask-image: var(--show);
+    transition: all 0.15s ease-in-out;
+}
+
+#show.shown::before {
+    transform: rotate(45deg);
+}
+
+.action {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    color: var(--primary);
+    background: transparent;
+    border: none;
+    border-radius: 100px;
+    padding: 0 10px;
+}
+
+.action.active {
+    background-color: var(--on-primary);
+}
+
+.action::before {
+    content: "";
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    display: block;
+    height: 32px;
+    width: 32px;
+    background-color: var(--on-primary-container);
+}
+
+#subreddit-download::before {
+    -webkit-mask-image: var(--save);
+    mask-image: var(--save);
+}
+
+#filter-all::before {
+    -webkit-mask-image: var(--filter);
+    mask-image: var(--filter);
+}
+
+#scroll-top::before {
+    -webkit-mask-image: var(--scroll);
+    mask-image: var(--scroll);
+    transform: none;
+    transition: all 0.15s ease-in-out;
+
+}
+
+#scroll-top.scrolled-to-top::before {
+    transform: rotate(180deg);
+}
+
+#upload::before {
+    -webkit-mask-image: var(--open);
+    mask-image: var(--open);
+}
+
+#reload::before {
+    -webkit-mask-image: var(--reload);
+    mask-image: var(--reload);
+}
+
+#feed {
+    padding: 10px;
+    margin-bottom: 120px;
 }
 
 .post {
@@ -226,29 +319,14 @@ header a {
     height: 200px;
 }
 
-a {
+.post a {
     color: var(--link);
     font-weight: bold;
     text-decoration: none;
 }
 
-a:visited {
+.post a:visited {
     color: var(--link-visited);
-}
-
-/* GLASS */
-/* header a,
-header input,
-header button {
-    background: var(--bg-header-transparent);
-    backdrop-filter: blur(10px) brightness(1.25) saturate(1.25);
-    color: var(--text-header);
-    border-radius: 100px;
-} */
-
-header a,
-header button {
-    font-weight: bold;
 }
 
 video {
