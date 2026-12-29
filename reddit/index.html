@@ -44,27 +44,16 @@
 <body>
 
     <header>
-        <div class="header-row flex space-between">
-            <input class="liquid-glass shifted" id="subreddit" placeholder="название subreddit">
-            <button class="liquid-glass" id="show" onclick="show()">
-            </button>
+        <div class="inputbar header-row flex space-between hidden">
+            <input class="liquid-glass" id="subreddit" placeholder="название subreddit">
+            <a class="liquid-glass" id="subreddit-download" href="#" target="_blank"></a>
         </div>
         <div class="actionbar header-row flex space-between">
-            <a class="action liquid-glass" id="subreddit-download" href="#" target="_blank">
-                
-            </a>
-            <button class="action liquid-glass" id="reload" onclick="location.reload()">
-                
-            </button>
-            <button class="action liquid-glass" id="filter-all" data-type="all">
-                
-            </button>
-            <button class="action liquid-glass" id="scroll-top" onclick="scrollToTop()">
-                
-            </button>
-            <button class="action liquid-glass" id="upload" onclick="picker.click()">
-                
-            </button>
+            <button class="action liquid-glass" id="show" onclick="show()"></button>
+            <button class="action liquid-glass" id="reload" onclick="location.reload()"></button>
+            <button class="action liquid-glass" id="filter-all" data-type="all"></button>
+            <button class="action liquid-glass" id="scroll-top" onclick="scrollToTop()"></button>
+            <button class="action liquid-glass" id="upload" onclick="picker.click()"></button>
             <input class="action liquid-glass" id="picker" type="file" accept=".json,application/json" hidden>
         </div>
     </header>

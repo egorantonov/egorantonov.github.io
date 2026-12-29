@@ -12,8 +12,12 @@ subreddit.addEventListener('input', (e) => {
 })
 
 function show() {
-    document.getElementById('subreddit').classList.toggle('shifted')
     document.getElementById('show').classList.toggle('shown')
+    const inputbar = document.querySelector('.inputbar');
+    inputbar.classList.toggle('hidden')
+    if (!inputbar.classList.contains('hidden')) {
+        document.getElementById('subreddit').focus()
+    }
 }
 
 var currentScroll = window.scrollY
